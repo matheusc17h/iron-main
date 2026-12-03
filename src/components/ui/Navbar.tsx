@@ -71,7 +71,7 @@ export function Navbar() {
             href="#systems"
             className="group hidden min-h-11 items-center sm:inline-flex gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-4 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-foreground backdrop-blur-md transition-all duration-200 hover:bg-white/[0.1] active:translate-y-[1px] md:min-h-0 md:py-2"
           >
-            Engage
+            Diagnostics
             <ArrowUpRight
               size={14}
               weight="bold"

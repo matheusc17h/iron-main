@@ -235,7 +235,7 @@ export function CinematicReveal() {
             >
               I am
               <br />
-              <span className="text-accent">Inevitable.</span>
+              Inevitable.
             </h2>
             <h2
               ref={h2IronManRef}
@@ -244,7 +244,7 @@ export function CinematicReveal() {
             >
               And I am
               <br />
-              <span className="text-accent">Iron Man.</span>
+              Iron Man.
             </h2>
           </div>
           <p className="hidden max-w-[42ch] font-sans text-sm leading-relaxed text-zinc-400 sm:block md:text-base">

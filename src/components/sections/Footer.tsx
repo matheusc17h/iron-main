@@ -1,4 +1,11 @@
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+const SUITS = [
+  ["Mark I", "Cave, Afghanistan"],
+  ["Mark III", "Monaco Circuit"],
+  ["Mark VII", "Stark Tower"],
+  ["Mark XLIV", "Hulkbuster"],
+  ["Mark L", "Titan"],
+  ["Mark LXXXV", "Endgame"],
+] as const;
 
 export function Footer() {
   return (
@@ -7,7 +14,7 @@ export function Footer() {
       className="border-t border-white/5 bg-background px-6 py-14 md:px-10 md:py-16"
     >
       <div className="mx-auto flex max-w-[1400px] flex-col gap-10">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-start">
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.32em] text-foreground">
               <span
@@ -22,34 +29,22 @@ export function Footer() {
             </p>
           </div>
 
-          <nav className="grid grid-cols-2 gap-x-10 gap-y-3 md:grid-cols-3">
-            {[
-              ["Mark I", "Cave, Afghanistan"],
-              ["Mark III", "Monaco Circuit"],
-              ["Mark VII", "Stark Tower"],
-              ["Mark XLIV", "Hulkbuster"],
-              ["Mark L", "Titan"],
-              ["Mark LXXXV", "Endgame"],
-            ].map(([name, note]) => (
-              <a
-                key={name}
-                href="#"
-                className="group flex flex-col gap-1 py-1"
-              >
-                <span className="font-sans text-[13px] font-medium text-foreground transition-colors group-hover:text-accent">
-                  {name}
-                  <ArrowUpRight
-                    size={11}
-                    weight="bold"
-                    className="ml-1 inline-block align-baseline opacity-0 transition-opacity group-hover:opacity-100"
-                  />
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500">
-                  {note}
-                </span>
-              </a>
-            ))}
-          </nav>
+          {/* Suit archive: a record of past armours, not navigation, so it is a list rather than links. */}
+          <section aria-labelledby="archive-title" className="flex flex-col gap-4">
+            <h2 id="archive-title" className="font-sans text-sm font-medium text-zinc-300">
+              Suit archive
+            </h2>
+            <dl className="grid grid-cols-2 gap-x-10 gap-y-4 sm:grid-cols-3">
+              {SUITS.map(([name, note]) => (
+                <div key={name} className="flex flex-col gap-1">
+                  <dt className="font-sans text-[13px] font-medium text-foreground">{name}</dt>
+                  <dd className="font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500">
+                    {note}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         </div>
 
         <div className="flex flex-col gap-2 border-t border-white/5 pt-6 font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-500 md:flex-row md:items-center md:justify-between">
