@@ -4,8 +4,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { EyebrowBadge } from "@/components/ui/EyebrowBadge";
 import { HudFrame } from "@/components/ui/HudFrame";
 import { DIALOGUES, FRAME_COUNT, HERO_TEXT_FADE_END, framePath } from "@/lib/hero";
+import { useI18n } from "@/lib/i18n";
 
 export function Hero() {
+  const { t } = useI18n();
+  const h = t.hero;
+  const decimalRef = useRef(".");
+  useEffect(() => {
+    decimalRef.current = t.common.decimal;
+  }, [t]);
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const heroTextRef = useRef<HTMLDivElement | null>(null);
@@ -162,7 +169,7 @@ export function Hero() {
 
         if (powerReadoutRef.current) {
           const pwr = 87.3 + Math.sin(progress * Math.PI * 2) * 6.7;
-          powerReadoutRef.current.textContent = pwr.toFixed(1) + "%";
+          powerReadoutRef.current.textContent = pwr.toFixed(1).replace(".", decimalRef.current) + "%";
         }
 
         const newVisible = new Set<string>();
@@ -220,15 +227,14 @@ export function Hero() {
           className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-start gap-5 px-6 pb-24 md:px-12 md:pb-28"
           style={{ transition: "opacity 80ms linear" }}
         >
-          <EyebrowBadge>MARK LXXXV // STARK INDUSTRIES // ONLINE</EyebrowBadge>
+          <EyebrowBadge>{h.badge}</EyebrowBadge>
           <h1 className="max-w-[14ch] font-sans text-[clamp(3rem,8vw+1rem,6.5rem)] font-semibold leading-[0.95] tracking-tighter text-foreground">
-            I am
+            {h.titleA}
             <br />
-            <span className="text-accent">Iron Man.</span>
+            <span className="text-accent">{h.titleB}</span>
           </h1>
           <p className="max-w-[42ch] font-sans text-sm leading-relaxed text-zinc-400 md:text-base">
-            Mark LXXXV nanotech suit. Arc reactor calibrated. Scroll to run a full
-            system diagnostic — J.A.R.V.I.S. is holding on the line.
+            {h.intro}
           </p>
         </div>
 
@@ -239,34 +245,34 @@ export function Hero() {
         >
           <span className="inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
             <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_rgba(212,162,47,0.85)]" />
-            Protocol &mdash; Mk LXXXV
+            {h.protocol}
           </span>
           <h2 className="font-sans font-semibold leading-[0.88] tracking-tighter text-foreground text-[clamp(3.5rem,8vw,9rem)]">
-            Build
+            {h.buildA}
             <br />
-            with Devini
+            {h.buildB}
           </h2>
           <p className="max-w-[36ch] font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-400">
-            Interfaces &amp; products, engineered like the Mark LXXXV.
+            {h.buildNote}
           </p>
         </div>
 
         <div className="pointer-events-none absolute left-6 top-20 z-10 flex items-center gap-2 md:left-10 md:top-24">
           <div className="h-px w-8 bg-accent/60" />
           <span className="hidden font-mono text-[10px] uppercase tracking-[0.32em] text-zinc-400 sm:inline">
-            Telemetry Link &mdash; Live
+            {h.telemetry}
           </span>
         </div>
 
         <div className="pointer-events-none absolute right-6 top-20 z-10 flex items-center gap-3 md:right-10 md:top-24">
           <span className="font-mono text-[10px] uppercase tracking-[0.32em] text-zinc-400">
-            Arc Reactor
+            {h.reactor}
           </span>
           <span
             ref={powerReadoutRef}
             className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent"
           >
-            87.3%
+            87{t.common.decimal}3%
           </span>
           <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_rgba(212,162,47,0.85)]" />
         </div>
@@ -281,8 +287,8 @@ export function Hero() {
           </div>
           <div className="mx-6 flex items-center justify-between pb-4 font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-500 md:mx-10">
             <span>SEQ 001 / 169</span>
-            <span className="hidden sm:inline">J.A.R.V.I.S. // DIAGNOSTIC</span>
-            <span>Scroll &darr;</span>
+            <span className="hidden sm:inline">{h.diagnostic}</span>
+            <span>{t.common.scroll} &darr;</span>
           </div>
         </div>
 
@@ -305,12 +311,12 @@ export function Hero() {
                 }`}
               >
                 <blockquote className="font-sans text-xl font-medium leading-snug tracking-tight text-foreground">
-                  &ldquo;{d.quote}&rdquo;
+                  &ldquo;{t.dialogues[d.id].quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-4 flex items-center justify-between">
-                  <span className="font-sans text-sm text-zinc-300">{d.speaker}</span>
+                  <span className="font-sans text-sm text-zinc-300">{t.dialogues[d.id].speaker}</span>
                   <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-accent">
-                    {d.film}
+                    {t.dialogues[d.id].film}
                   </span>
                 </figcaption>
               </figure>
@@ -332,14 +338,14 @@ export function Hero() {
                 }`}
               >
                 <blockquote className="font-sans text-base font-medium leading-snug text-foreground">
-                  &ldquo;{d.quote}&rdquo;
+                  &ldquo;{t.dialogues[d.id].quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-3 flex items-center justify-between">
                   <span className="font-sans text-xs text-zinc-300">
-                    {d.speaker}
+                    {t.dialogues[d.id].speaker}
                   </span>
                   <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-accent">
-                    {d.film}
+                    {t.dialogues[d.id].film}
                   </span>
                 </figcaption>
               </figure>
@@ -349,7 +355,7 @@ export function Hero() {
 
         {!loaded && (
           <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-5 bg-background px-6">
-            <EyebrowBadge>SUIT UP PROTOCOL // BOOTING</EyebrowBadge>
+            <EyebrowBadge>{h.booting}</EyebrowBadge>
             <div className="h-px w-60 bg-white/10 md:w-80">
               <div
                 className="h-full bg-accent transition-[width] duration-150 ease-out"
@@ -357,7 +363,7 @@ export function Hero() {
               />
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-zinc-500">
-              Loading Mark LXXXV &nbsp;&middot;&nbsp; {Math.round(loadProgress * 100)}%
+              {h.loading} &nbsp;&middot;&nbsp; {Math.round(loadProgress * 100)}%
             </p>
           </div>
         )}

@@ -1,13 +1,11 @@
-const SUITS = [
-  ["Mark I", "Cave, Afghanistan"],
-  ["Mark III", "Monaco Circuit"],
-  ["Mark VII", "Stark Tower"],
-  ["Mark XLIV", "Hulkbuster"],
-  ["Mark L", "Titan"],
-  ["Mark LXXXV", "Endgame"],
-] as const;
+"use client";
+
+import { useI18n } from "@/lib/i18n";
 
 export function Footer() {
+  const { t } = useI18n();
+  const f = t.footer;
+
   return (
     <footer
       id="footer"
@@ -24,18 +22,17 @@ export function Footer() {
               Stark / Industries
             </div>
             <p className="max-w-[38ch] font-sans text-sm leading-relaxed text-zinc-400">
-              &copy; Stark Industries &mdash; 10880 Malibu Point, 90265.
-              Registered trademark of the Office of Howard &amp; Anthony E. Stark.
+              {f.legal}
             </p>
           </div>
 
           {/* Suit archive: a record of past armours, not navigation, so it is a list rather than links. */}
           <section aria-labelledby="archive-title" className="flex flex-col gap-4">
             <h2 id="archive-title" className="font-sans text-sm font-medium text-zinc-300">
-              Suit archive
+              {f.archiveTitle}
             </h2>
             <dl className="grid grid-cols-2 gap-x-10 gap-y-4 sm:grid-cols-3">
-              {SUITS.map(([name, note]) => (
+              {f.suits.map(([name, note]) => (
                 <div key={name} className="flex flex-col gap-1">
                   <dt className="font-sans text-[13px] font-medium text-foreground">{name}</dt>
                   <dd className="font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500">
@@ -47,9 +44,9 @@ export function Footer() {
           </section>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-white/5 pt-6 font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-500 md:flex-row md:items-center md:justify-between">
-          <span>Build 2026.04.21 &nbsp;&middot;&nbsp; Mark LXXXV &nbsp;&middot;&nbsp; J.A.R.V.I.S. Online</span>
-          <span>Proof of concept &mdash; fan art, no commercial use</span>
+        <div className="flex flex-col gap-2 whitespace-pre-wrap border-t border-white/5 pt-6 font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-500 md:flex-row md:items-center md:justify-between">
+          <span>{f.build}</span>
+          <span>{f.disclaimer}</span>
         </div>
       </div>
     </footer>

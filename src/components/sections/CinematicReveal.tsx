@@ -4,8 +4,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { EyebrowBadge } from "@/components/ui/EyebrowBadge";
 import { HudFrame } from "@/components/ui/HudFrame";
 import { BEATS, CINE_FRAME_COUNT, cineFramePath } from "@/lib/cinematic";
+import { useI18n } from "@/lib/i18n";
 
 export function CinematicReveal() {
+  const { t } = useI18n();
+  const c = t.cinematic;
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const h2InevitableRef = useRef<HTMLHeadingElement | null>(null);
@@ -226,36 +229,37 @@ export function CinematicReveal() {
         </div>
 
         <div className="pointer-events-none absolute left-6 right-6 top-28 z-10 flex flex-col items-end gap-5 text-right md:left-auto md:right-12 md:top-32 md:max-w-[46ch]">
-          <EyebrowBadge>TITAN II // FINAL FRAME</EyebrowBadge>
-          <div className="relative self-stretch">
+          <EyebrowBadge>{c.badge}</EyebrowBadge>
+          {/* Both headlines share one grid cell, so the box is as tall as the longer one (PT wraps to 3 lines). */}
+          <div className="grid self-stretch">
             <h2
               ref={h2InevitableRef}
-              className="font-sans text-4xl font-semibold leading-[0.98] tracking-tighter text-foreground md:text-6xl lg:text-7xl"
+              className="[grid-area:1/1] font-sans text-4xl font-semibold leading-[0.98] tracking-tighter text-foreground md:text-6xl lg:text-7xl"
               style={{ transition: "opacity 240ms ease-out" }}
             >
-              I am
+              {c.inevitableA}
               <br />
-              Inevitable.
+              {c.inevitableB}
             </h2>
             <h2
               ref={h2IronManRef}
-              className="absolute inset-0 font-sans text-4xl font-semibold leading-[0.98] tracking-tighter text-foreground md:text-6xl lg:text-7xl"
+              className="[grid-area:1/1] font-sans text-4xl font-semibold leading-[0.98] tracking-tighter text-foreground md:text-6xl lg:text-7xl"
               style={{ opacity: 0, transition: "opacity 240ms ease-out" }}
             >
-              And I am
+              {c.ironManA}
               <br />
-              Iron Man.
+              {c.ironManB}
             </h2>
           </div>
           <p className="hidden max-w-[42ch] font-sans text-sm leading-relaxed text-zinc-400 sm:block md:text-base">
-            Endgame &mdash; the snap heard across the universe. J.A.R.V.I.S. held the last frame so we could rebuild from it.
+            {c.intro}
           </p>
         </div>
 
         <div className="pointer-events-none absolute left-6 top-20 z-10 flex items-center gap-2 md:left-10 md:top-24">
           <div className="h-px w-8 bg-accent/60" />
           <span className="hidden font-mono text-[10px] uppercase tracking-[0.32em] text-zinc-400 sm:inline">
-            Flight Log &mdash; Archived
+            {c.flightLog}
           </span>
         </div>
 
@@ -281,9 +285,9 @@ export function CinematicReveal() {
             />
           </div>
           <div className="mx-6 flex items-center justify-between pb-4 font-mono text-[10px] uppercase tracking-[0.28em] text-zinc-500 md:mx-10">
-            <span>MARK III // ARCHIVE</span>
-            <span className="hidden sm:inline">J.A.R.V.I.S. // PLAYBACK</span>
-            <span>Scroll &darr;</span>
+            <span>{c.archive}</span>
+            <span className="hidden sm:inline">{c.playback}</span>
+            <span>{t.common.scroll} &darr;</span>
           </div>
         </div>
 
@@ -306,15 +310,15 @@ export function CinematicReveal() {
                 }`}
               >
                 <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
-                  {b.label}
+                  {t.beats[b.id].label}
                 </span>
                 <blockquote className="mt-3 font-sans text-xl font-medium leading-snug tracking-tight text-foreground">
-                  &ldquo;{b.quote}&rdquo;
+                  &ldquo;{t.beats[b.id].quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-4 flex items-center justify-between">
-                  <span className="font-sans text-sm text-zinc-300">{b.speaker}</span>
+                  <span className="font-sans text-sm text-zinc-300">{t.beats[b.id].speaker}</span>
                   <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-400">
-                    {b.film}
+                    {t.beats[b.id].film}
                   </span>
                 </figcaption>
               </figure>
@@ -334,15 +338,15 @@ export function CinematicReveal() {
                 }`}
               >
                 <span className="font-mono text-[9px] uppercase tracking-[0.28em] text-accent">
-                  {b.label}
+                  {t.beats[b.id].label}
                 </span>
                 <blockquote className="mt-2 font-sans text-base font-medium leading-snug text-foreground">
-                  &ldquo;{b.quote}&rdquo;
+                  &ldquo;{t.beats[b.id].quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-3 flex items-center justify-between">
-                  <span className="font-sans text-xs text-zinc-300">{b.speaker}</span>
+                  <span className="font-sans text-xs text-zinc-300">{t.beats[b.id].speaker}</span>
                   <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-zinc-400">
-                    {b.film}
+                    {t.beats[b.id].film}
                   </span>
                 </figcaption>
               </figure>
@@ -356,20 +360,20 @@ export function CinematicReveal() {
           style={{ opacity: 0, transition: "opacity 80ms linear" }}
         >
           <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">
-            Next &mdash; engage
+            {c.next}
           </span>
           <a
             href="#systems"
             className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-foreground backdrop-blur-md transition-all duration-200 hover:bg-white/[0.12] active:translate-y-[1px]"
           >
-            Open diagnostics
+            {c.openDiagnostics}
             <span aria-hidden>&darr;</span>
           </a>
         </div>
 
         {!loaded && (
           <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-5 bg-background px-6">
-            <EyebrowBadge>FLIGHT LOG // RESTORING</EyebrowBadge>
+            <EyebrowBadge>{c.restoring}</EyebrowBadge>
             <div className="h-px w-60 bg-white/10 md:w-80">
               <div
                 className="h-full bg-accent transition-[width] duration-150 ease-out"
@@ -377,7 +381,7 @@ export function CinematicReveal() {
               />
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-zinc-500">
-              Rendering Mark III &nbsp;&middot;&nbsp; {Math.round(loadProgress * 100)}%
+              {c.rendering} &nbsp;&middot;&nbsp; {Math.round(loadProgress * 100)}%
             </p>
           </div>
         )}
